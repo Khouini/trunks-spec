@@ -18,10 +18,14 @@ These hold in every project. A project's `CLAUDE.md` adds to them and never cont
 - **A query only when really needed:** for what the code can't tell and whose answer changes the cause, the fix or a repair. One line each saying why.
 
 ## How Claude writes code
-- **Least code.** The fewest lines that do the job; reuse first. Example: one check in `saveOrder`, which every path calls, not one in each of 5 paths.
-- **Only what is needed now.** No abstraction with one use, no option nobody asked for. Example: not `CutoffPolicy` with a factory, but `checkCutoff(order, shop)`.
+Five principles. Their checks, traps and conflicts, and how to refactor: `~/.claude/workflow/coding.md`.
+- **Only what is needed now (YAGNI).** No abstraction with one use, no option nobody asked for. Example: not `CutoffPolicy` with a factory, but `checkCutoff(order, shop)`.
+- **The plainest form (KISS).** The fewest lines that do the job, no tricks. Example: one `if order.closed`, not a state machine for 2 states.
+- **One rule, one place (DRY).** Reuse first; look for a shared home before you copy. Merge the same rule, not code that only looks alike. Example: one check in `saveOrder`, which every path calls, not one in each of 5 paths.
+- **One job each (SRP).** A function or a file does one job, and its name says it. Example: a 600-line `checkout` file with 5 jobs (read the cart, price it, pay, check, send the receipt) → 5 files of 60-150 lines.
+- **Each layer its own concern (SoC).** A rule lives in the module that owns its data; the entry point reads input, checks access and routes. Project rules names the layers.
 - **Every changed line traces to the request.** Anything else you notice is listed, not done.
-- **Clean up only what you touched, after tests pass.**
+- **Clean up only what you touched, after tests pass.** A bigger refactor is its own item.
 
 ## Rules (every track)
 - **No code before the plan is approved**, and no silent deviation from it: a difference stops for approval and is recorded in the plan. A mechanical change with nothing to decide has one stop, at the diff (`steps/plan.md`).

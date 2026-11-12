@@ -7,7 +7,7 @@ trunks-spec is one way of working with [Claude Code](https://claude.com/claude-c
 ## Why use it
 
 - **No surprise code.** You approve a short plan before any code exists.
-- **Simple code.** The fewest lines that do the job. The reviewer blocks the rest.
+- **Simple code.** Five principles: YAGNI, KISS, DRY, SRP, SoC ([coding guide](workflow/coding.md)). The reviewer blocks the rest.
 - **Your decisions stay yours.** Claude asks, with 2-3 options, an example and its pick. It never asks what the code already says.
 - **Easy to read.** Every reply is `Done` / `Not done` / `Question`, in plain words, 10 lines or fewer.
 - **The right effort.** A typo gets a small process; a big feature gets a full one.
@@ -102,6 +102,7 @@ Start a new Claude Code session. `install.sh` adds one line to `~/.claude/CLAUDE
 | `CLAUDE.md` | The rules loaded everywhere: replies, questions, code, tracks |
 | `workflow/WORKFLOW.md` | [The manual](workflow/WORKFLOW.md): every track step by step |
 | `skills/`, `agents/` | The commands (`/work`, `/next`…) and the 2 helpers |
+| `workflow/coding.md` | The coding guide: each principle's check and trap, refactoring |
 | `workflow/steps/`, `workflow/templates/` | How each step runs, and the document templates |
 | `workflow/packs/`, `workflow/database.md` | Rules for one technology, and for any database change |
 | `install.sh`, `check.sh`, `tests/` | Install, check, test |

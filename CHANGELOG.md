@@ -2,6 +2,16 @@
 
 What changed, newest first. Versions: a new step, track or rule that changes how you work adds to the middle number; a small fix adds to the last.
 
+## 0.4.0 (2026-11-12)
+
+### Added
+- `workflow/coding.md`: the coding guide. Each principle's check and trap, what to do when two disagree, and how to refactor (commit 1 moves only, commit 2 removes the repeats).
+
+### Changed
+- `CLAUDE.md` "How Claude writes code" names the 5 principles. New: one job per function and file (SRP), each layer its own concern (SoC).
+- `code-reviewer` point 2 blocks a file that does several jobs and a rule in the wrong layer.
+- Plan and slice template: the Files table gives each file its one job.
+
 ## 0.3.1 (2026-11-11)
 
 ### Changed

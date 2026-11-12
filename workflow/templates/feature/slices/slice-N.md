@@ -24,7 +24,7 @@ None | <file> · undo · ahead of the code deploy? · consumers checked (Project
 None | request and response JSON; errors: <status> when <case>
 
 ## 5. Files
-<file> create / change: <what>
+<file> create / change: <its one job>
 
 ## 6. Tests
 `"BR-01: <normal>"` … · not reachable → `test-guide.md` "Slice N"

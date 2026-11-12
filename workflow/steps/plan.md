@@ -33,7 +33,7 @@ No function bodies. Example: "`checkCutoff(order, shop) error`, new, in `orders/
 - **Tests:** for each: name, input, expected, why it fails before the code.
   - Logic the suite can reach: following a similar existing test and Project rules: Test rules. Case names start with the ID they protect: `"BUG: …"`, `"CHANGE: …"`, `"BR-03: …"`. No test code in the plan.
   - Logic the suite can't reach (logic in the database, a live external system): a `test-guide.md` scenario (request, preconditions, expected) and the runnable request. A diagnostics query (bad rows before, none after) only if stored data is wrong. **Never a test that fakes that logic from guesses.**
-- **Files** table (file, create/change, what), laid out as the project's conventions say, **Not changed (on purpose)**, the `docs/system/` files to update, and the **deploy order** (can the database change go ahead of the code deploy, or must they go together?).
+- **Files** table (file, create/change, its one job), laid out as the project's conventions say, **Not changed (on purpose)**, the `docs/system/` files to update, and the **deploy order** (can the database change go ahead of the code deploy, or must they go together?).
 - **Size line** (an estimate): `+40/-5, 2 files. Simpler option rejected: one check per path (+90), because it repeats the rule 5 times.` Nothing simpler exists? Say so: `Simpler option: none.`
 - **Size check:** past ~10 files, or a new thing from Project rules: Words for size on a bug or change → say so and follow `~/.claude/workflow/steps/intake.md`, "Moving an item".
 
