@@ -16,4 +16,4 @@ Thanks for helping. Keep it simple: short sentences, common words, one example p
 6. Open a pull request.
 
 ## Before you publish anything
-Never put a real company, client, customer or person in the kit. Use fake data. To catch your own words, list them in `.check-words.local` (git-ignored, one pattern per line): `check.sh` fails if one gets in.
+Never put a real company, client, customer or person in the kit, nor the names, files or cases of your own project. The examples use one fake orders app (`CLAUDE.md`, "The kit holds no project"). To catch your own words, list them in `.check-words.local` (git-ignored, one pattern per line): `check.sh` fails if one gets in.

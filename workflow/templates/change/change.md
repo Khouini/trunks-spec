@@ -43,8 +43,7 @@
 
 ## 7. Ship
 - **Notice** to whoever sees the difference (draft, not sent):
-- **Checklist:** backup · database change in prod · deploy (Project rules: Deploy) · other repos · EX-n checked in prod
-- **Undo:** the `UNDO:` lines in reverse order, previous commit redeployed.
+- **Deployment checklist** (`~/.claude/workflow/steps/ship.md` step 4):
 
 ## 8. Learn
 `learn.md` in this folder.

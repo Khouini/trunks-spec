@@ -9,7 +9,7 @@ For any database and any tool. Project rules: Database says which one the projec
 - **One logical change per file.** Schema and data changes in separate files.
 - **Each file says:** what changed and why, its apply order, whether it can run twice, and one `UNDO:` line: how to undo it in production. Example: `UNDO: drop column discount from orders`. No separate rollback scripts, unless the project's tool needs them.
 - **Claude doesn't apply changes,** unless Project rules: Database allows it on a local database. It gives you the files; you apply them once on dev, then the checks.
-- **Big tables:** add first, backfill in batches, constrain last. Note the expected run time.
+- **Big tables:** add first, backfill in batches, constrain last. Note the expected run time and the locking risk. A new query gets its index.
 - **Before changing what a query, table or stored logic gives back,** check Project rules: Consumers to check.
 
 ## Fixing data

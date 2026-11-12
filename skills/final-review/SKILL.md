@@ -10,17 +10,11 @@ description: Review a complete feature before delivery against requirements, acc
 2. Build the feature diff from the README `Branch:` field:
    - feature branch: `git diff <default branch>...HEAD` (Project rules: Default branch)
    - no feature branch: the slice commits recorded in `progress.md` (`git diff <first-slice-commit>^..<last-slice-commit>`)
-3. Run the `code-reviewer` subagent on that diff.
+3. Run the `code-reviewer` subagent on that diff. It checks conventions, security, database files and docs; don't check them again.
 4. Run the `test-engineer` subagent to check every acceptance criterion and example has a unit test or a `test-guide.md` scenario.
 5. Run the full suite, format and vet on touched code, and the build (Project rules: Stack and commands; only the known failures listed there are allowed).
-6. Check database changes, if any (`~/.claude/workflow/database.md`):
-   - Every file has a header with an `UNDO:` line, and is idempotent
-   - The README gives the apply order and whether it can go ahead of the code deploy
-   - Ask me to confirm the whole set was applied in order on dev (you don't apply them)
-   - No edits to already-applied changes; Project rules: Database followed
-   - Project rules: Consumers to check checked for every change
-   - Big-table risks noted with expected run time
-7. Check docs: every affected `docs/system/` file updated, runnable requests added, feature README complete, the docs check passes if the project has one. Also every item of Project rules: Review points.
+6. Database changes, if any: ask me to confirm the whole set was applied in order on dev (you don't apply them).
+7. Check what spans the whole feature: runnable requests added, feature README complete.
 8. Check requirements traceability: each user story → slice plan → code → tests / scenarios.
 
 ## Output

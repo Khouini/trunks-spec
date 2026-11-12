@@ -28,8 +28,8 @@ No function bodies. Example: "`checkCutoff(order, shop) error`, new, in `orders/
 ## Both forms
 - **Logic in the database:** the changed fragment as Current / New. The full version and how to undo it go in the change file (`~/.claude/workflow/database.md`).
 - **Consumers checked** when a query, schema or contract changes: Project rules: Consumers to check.
-- **Schema:** the exact change. Schema and data changes in separate files. Big tables: add first, backfill in batches, constrain last, with the expected run time.
-- **Data change** (if decided): the full script, the row condition, the preview count (diagnostics Qn → N rows), how the old values are kept and how to restore them. Always its own file, applied after the change that stops new bad rows.
+- **Schema:** the exact change, following `~/.claude/workflow/database.md`.
+- **Data change** (if decided): the full script, the row condition and the preview count (diagnostics Qn → N rows), as `~/.claude/workflow/database.md` "Fixing data" says.
 - **Tests:** for each: name, input, expected, why it fails before the code.
   - Logic the suite can reach: following a similar existing test and Project rules: Test rules. Case names start with the ID they protect: `"BUG: …"`, `"CHANGE: …"`, `"BR-03: …"`. No test code in the plan.
   - Logic the suite can't reach (logic in the database, a live external system): a `test-guide.md` scenario (request, preconditions, expected) and the runnable request. A diagnostics query (bad rows before, none after) only if stored data is wrong. **Never a test that fakes that logic from guesses.**

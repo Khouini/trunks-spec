@@ -23,8 +23,7 @@
 ## 2. Database change (if any)
 - Write exactly the planned change files, as `~/.claude/workflow/database.md` and Project rules: Database say.
 - The set's `README.md`: apply order, ahead of or with the code deploy, consumers checked.
-- Never edit a change already applied anywhere. Project rules: Database names what else not to touch.
-- **You don't apply database changes** (unless Project rules: Database allows it on a local database). STOP and give me the files to apply on dev, in order, once, then the runnable request (or the plan's diagnostics query, if any) with its expected result. A data repair runs on dev only if the bad data exists there; otherwise I review it by reading. Wait for my confirmation.
+- **STOP:** give me the files to apply on dev, in order, once, then the runnable request (or the plan's diagnostics query, if any) with its expected result. A data repair runs on dev only if the bad data exists there; otherwise I review it by reading. Wait for my confirmation.
 
 ## 3. Code: as the plan says
 - Write the planned code, nothing more, following "How Claude writes code" (`CLAUDE.md`). Exact code (form A) is written as approved. Function bodies of a short plan (form B) are yours to write. Allowed without asking: the formatter and import ordering. A generated-code step in Project rules: Plan details runs with the change.
@@ -35,7 +34,6 @@
 - The new tests pass.
 - Project rules: Stack and commands: the full suite (known failures allowed, report anything else), format and vet on touched code, the build.
 - The docs check, if the project has one, passes. A problem in a doc this item touched, or one its code change broke (a renamed file, a changed constant), is fixed in this item.
-- NEVER change or delete existing tests to make them pass without asking me. If the same fix fails twice, stop and explain.
 - **Clean-up, once tests pass:** simplify only the code this item touched, without changing what it does. Example: two repeated blocks in the function you just changed become one. Exact code stays as approved. Run the tests again.
 
 ## 5. Self-review

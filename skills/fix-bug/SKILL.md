@@ -5,11 +5,4 @@ description: Apply an approved bug fix as planned in bug.md §6. Regression test
 
 # Apply the fix
 
-Follow `~/.claude/workflow/steps/apply.md` (track: bug) on `docs/bugs/<bug>/bug.md`:
-- the plan is §6, and its status must be **"Approved"** (otherwise stop and run `/plan-fix`);
-- the regression test must **fail** first, for the reason written in §6; if it passes, the test or the root cause is wrong: stop;
-- a bug in database logic with a diagnostics query in §6: its "before" result is recorded in §2;
-- deviations go in §7, "Plan vs done" in §8;
-- self-review also checks: the root cause is fixed, not just the symptom; every "affected" row of §4 is handled or listed as a follow-up;
-- hand-over status "Fixed", **STOP** for my diff review;
-- after my approval: commit `fix(<scope>): <what was wrong>`, body with the root cause in one line and `Bug: docs/bugs/<folder>/`; fill `Commit:` in `bug.md` and the index; `Next: /ship-fix`.
+Follow `~/.claude/workflow/steps/apply.md` (track: bug) on `docs/bugs/<bug>/bug.md`. Plan not approved → run `/plan-fix`. After the commit: `Next: /ship-fix`.

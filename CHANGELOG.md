@@ -2,6 +2,23 @@
 
 What changed, newest first. Versions: a new step, track or rule that changes how you work adds to the middle number; a small fix adds to the last.
 
+## 0.4.1 (2026-11-12)
+
+No rule said twice. Each rule has one home; the other places point to it.
+
+### Changed
+- Tracks: only `WORKFLOW.md` §1. `CLAUDE.md` keeps one line.
+- "Never change existing tests", "same fix fails twice", "one slice at a time": only in `CLAUDE.md`.
+- Database rules: only `database.md`. `code-reviewer`, `/final-review`, `plan.md` and `apply.md` point to it; `/final-review` no longer re-checks what `code-reviewer` checked.
+- Small-feature requirements: the steps of `/write-requirements`, shorter.
+- `/plan-fix` and `/fix-bug`: only what is special to a bug.
+- Deployment checklist: only `ship.md` step 4. The item templates point to it.
+- Moving an item: only `intake.md`. `WORKFLOW.md` keeps one line.
+
+### Added
+- `coding.md`: each principle starts with its full name and its rule in one line.
+- `CLAUDE.md` "The kit holds no project": a kit change uses only the fake orders app, and `check.sh` passes before every kit commit.
+
 ## 0.4.0 (2026-11-12)
 
 ### Added

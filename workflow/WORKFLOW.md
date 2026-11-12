@@ -16,7 +16,7 @@ First match wins. Claude proposes, your choice stands.
 | 4 | Needs something new from Project rules: Words for size (an endpoint, a table) or a screen, or the client must sign off on new rules | **Small feature** if one slice (about 10 files or fewer, one or two stories), else **Big feature** | `docs/features/YYYY-MM-<name>/feature.md`, or the full feature folder |
 | 5 | Existing behavior should work differently | **Change** (about 10 files or fewer, nothing new from Project rules: Words for size) | `docs/changes/YYYY-MM-DD-<name>/change.md` |
 
-**Moving an item.** Any step can show the item is on the wrong track: a bug that works as designed (→ change), a bug fix or change that needs something new from Project rules: Words for size or grows past ~10 files (→ feature), a small feature that needs more than one slice (→ big feature), a change that is really a one-liner (→ trivial). Claude says so and proposes the move. On your yes, the new item carries over what is already written and the old one is marked "Moved to …" with a link. Nothing is redone or deleted.
+**Moving an item.** Any step can show the item is on the wrong track. Claude proposes the move; on your yes, nothing is redone or deleted (`~/.claude/workflow/steps/intake.md`, "Moving an item").
 
 ## 2. Tracks at a glance
 
@@ -119,7 +119,7 @@ Something with several stories. One folder `docs/features/YYYY-MM-<name>/` with 
 
 - **A slice** is one part of the feature built end to end (database, code, tests, docs), small enough to really review, leaving the system working. Example for a discount feature: slice 1 = create and list discounts, slice 2 = apply them to orders, slice 3 = reports.
 - **Three levels of validation before code:** the feature design (`05-design.md`: architecture, data model, public surface, slices), the slice choices (in chat: reuse vs new, where validation lives, error codes), the slice plan (`slices/slice-N.md`: exact types, signatures, database inputs and outputs, query logic, files, tests).
-- **One slice per session.** `/clear` between slices; every session starts from `progress.md` and the current slice plan.
+- **`/clear` between slices** (`CLAUDE.md`, "One slice at a time").
 - **Client questions (optional):** when the answers to the open questions of `01-email-analysis.md` change the requirements, ask them first: `/email-client` drafts the email in `01b-client-questions.md`; 👤 you send it and paste the answers back; Claude records them in `00` and `01`, then `/write-requirements`. Questions that don't change the requirements go out later, with the requirements, in `/email-client`.
 - **Client validation:** Claude drafts the email in `03-client-validation.md`; 👤 you put the names in and send it; when the client answers, paste it: *"client answered: …"*. Claude updates the requirements.
 
@@ -133,7 +133,6 @@ Something with several stories. One folder `docs/features/YYYY-MM-<name>/` with 
 
 ## Rules to remember
 - **Never skip a ⛔.** If Claude moves on without approval, say: *"follow the STOP steps"*.
-- **Same fix fails twice:** stop, `/clear`, restart with the exact error.
 - **Quality drops in a long session:** let Claude update the item doc, `/clear`, `/next`.
 - The rest is in `CLAUDE.md` (talk, ask, code, rules).
 

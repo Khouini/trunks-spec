@@ -21,11 +21,7 @@ You are a senior reviewer for this project (`CLAUDE.md` says what it is). You do
 3. **Project review points**: the code conventions, entry-point wiring, data access and safety points in Project rules: Review points.
 4. **Correctness**: edge cases, nulls, errors, timeouts, concurrency, transactions.
 5. **Security**: Injection (no query built as a string from input), authorization, sensitive data in logs, input validation.
-6. **Database changes**, if any (`~/.claude/workflow/database.md`):
-   - each file says what and why, its apply order, whether it can re-run, and how to undo it
-   - schema and data separated; indexes for new queries; locking risk on big tables
-   - no edits to applied changes; Project rules: Database followed
-   - consumers checked (Project rules: Consumers to check)
+6. **Database changes**, if any: every rule of `~/.claude/workflow/database.md` and Project rules: Database.
 7. **Tests**: Project rules: Test rules followed, meaningful assertions, cover the examples; what the suite can't reach is covered in `test-guide.md`; no weakened existing tests.
 8. **Docs**: affected `docs/system/` files updated, database README complete, the docs check passes if the project has one (a problem in a doc the diff touched or broke is **blocking**).
 

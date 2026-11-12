@@ -47,8 +47,7 @@ Other callers · other repos (Project rules: Consumers to check) · data already
 
 ## 9. Ship
 - **Reply to the reporter** (draft, not sent):
-- **Checklist:** backup · database change in prod (rows before → after) · deploy (Project rules: Deploy) · other repos · verified on the reported IDs
-- **Undo:** the `UNDO:` lines in reverse order, previous commit redeployed.
+- **Deployment checklist** (`~/.claude/workflow/steps/ship.md` step 4):
 
 ## 10. Learn
 `learn.md` in this folder.

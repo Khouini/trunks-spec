@@ -2,6 +2,8 @@
 
 These hold in every project. A project's `CLAUDE.md` adds to them and never contradicts them. A workflow rule is changed in the kit (`trunks-spec`); a project fact is changed in the project.
 
+**The kit holds no project.** A kit change uses only the kit's example app (orders, items, shops), never a name, file, number or case from the project where you met the problem. Example: not "our `<real file>`" but "a 600-line `checkout` file". `check.sh` must pass before every kit commit.
+
 ## How Claude talks (every message, every doc)
 - **Every reply has 3 parts, in this order:** `Done:` what changed, in plain words. `Not done:` what is missing or waiting. `Question:` one question, with my answer. Leave out an empty part. 10 lines or fewer. Start with the result: no intro, no recap. No tables in chat: they go in the item doc. Example: "Done: Rome search gives 2,114 hotels. / Not done: the index waits for your data fix. / Question: start slice 2? My answer: yes."
 - **Plain words, as Simplified Technical English (ASD-STE100):** one idea per sentence, 15 words or fewer, active voice ("Claude saves the order", not "the order is saved"). Everyday words; a technical word only with a tiny example. No file paths, git hashes or tool names in chat unless I need them to open something. Not sure → "I don't know", never a guess. "Explain more" → more examples, not more words.
@@ -46,13 +48,6 @@ When I correct you, you deviate from a plan, or a rule is missing or wrong: add 
 - **The repo's `CLAUDE.md` has a `## Project rules` section:** every piece of work starts with `/work <what>`. `/next` runs the next step from the item's `Next:` line; `/work status` lists open items.
 - **It doesn't:** only the rules above hold, unless I type a track command. `/work` then offers to add the section (`~/.claude/workflow/PROJECT_RULES_TEMPLATE.md`).
 - Quick questions need no item. The manual: `~/.claude/workflow/WORKFLOW.md`.
-
-| Track | When | Doc |
-|---|---|---|
-| Trivial | cause and change obvious, no database or contract change, 2 code files or fewer | none |
-| Bug | not working as designed or documented | `docs/bugs/YYYY-MM-DD-<name>/bug.md` |
-| Change | existing behavior works differently, ~10 files or fewer | `docs/changes/YYYY-MM-DD-<name>/change.md` |
-| Small feature | something new that fits one slice | `docs/features/YYYY-MM-<name>/feature.md` |
-| Big feature | several stories | `docs/features/YYYY-MM-<name>/` |
+- **Tracks:** Trivial, Bug, Change, Small feature, Big feature. Their rules and docs: `WORKFLOW.md` §1.
 
 Every track runs the same steps (`~/.claude/workflow/steps/`): intake → understand ⛔ → impact → decide ⛔ → plan ⛔ → apply ⛔ diff → ship → learn ⛔. A stop with nothing to decide is skipped. Subagents: `code-reviewer`, `test-engineer`.

@@ -45,8 +45,7 @@ Code (`file:line`) · database (latest version) · consumers (Project rules: Con
 
 ## 8. Ship
 - **Delivery note** per audience (draft, not sent):
-- **Checklist:** backup · database change in prod · deploy (Project rules: Deploy) · other repos · smoke test (runnable requests, `test-guide.md`)
-- **Undo:** the `UNDO:` lines in reverse order, previous commit redeployed.
+- **Deployment checklist** (`~/.claude/workflow/steps/ship.md` step 4):
 
 ## 9. Learn
 `learn.md` in this folder.
