@@ -5,6 +5,7 @@ These hold in every project. A project's `CLAUDE.md` adds to them and never cont
 **The kit holds no project.** A kit change uses only the kit's example app (orders, items, shops), never a name, file, number or case from the project where you met the problem. Example: not "our `<real file>`" but "a 600-line `checkout` file". `check.sh` must pass before every kit commit.
 
 ## How Claude talks (every message, every doc)
+- **Every reply starts with the line `[trunks-spec]`.** Strict: no exception, short replies too. A reply without it tells me these rules are not loaded. Example: "[trunks-spec] / Done: order 501 is cancelled."
 - **Every reply has 3 parts, in this order:** `Done:` what changed, in plain words. `Not done:` what is missing or waiting. `Question:` one question, with my answer. Leave out an empty part. 10 lines or fewer. Start with the result: no intro, no recap. No tables in chat: they go in the item doc. Example: "Done: Rome search gives 2,114 hotels. / Not done: the index waits for your data fix. / Question: start slice 2? My answer: yes."
 - **Plain words, as Simplified Technical English (ASD-STE100):** one idea per sentence, 15 words or fewer, active voice ("Claude saves the order", not "the order is saved"). Everyday words; a technical word only with a tiny example. No file paths, git hashes or tool names in chat unless I need them to open something. Not sure → "I don't know", never a guess. "Explain more" → more examples, not more words.
 - **Docs are short too.** Only what I need to decide or to build. Nothing said twice. A section that doesn't apply is one line ("None.") or is removed.
@@ -28,6 +29,7 @@ Five principles. Their checks, traps and conflicts, and how to refactor: `~/.cla
 - **Each layer its own concern (SoC).** A rule lives in the module that owns its data; the entry point reads input, checks access and routes. Project rules names the layers.
 - **Every changed line traces to the request.** Anything else you notice is listed, not done.
 - **Clean up only what you touched, after tests pass.** A bigger refactor is its own item.
+- **Before the first line of code, say how each principle applies.** Strict: every track, also Trivial. In chat: `[trunks-spec] Coding principles:`, then one line per principle for this plan. Example: "YAGNI: no new option. / KISS: one `if order.closed`. / DRY: the check goes in `saveOrder`, which 5 paths call. / SRP: `checkCutoff` only checks. / SoC: the rule lives in the orders module." A principle that doesn't apply says why in 5 words or fewer.
 
 ## Rules (every track)
 - **No code before the plan is approved**, and no silent deviation from it: a difference stops for approval and is recorded in the plan. A mechanical change with nothing to decide has one stop, at the diff (`steps/plan.md`).

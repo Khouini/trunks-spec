@@ -2,6 +2,12 @@
 
 What changed, newest first. Versions: a new step, track or rule that changes how you work adds to the middle number; a small fix adds to the last.
 
+## 0.5.0 (2026-11-13)
+
+### Added
+- `CLAUDE.md` "How Claude talks": every reply starts with `[trunks-spec]`. A reply without it shows the rules are not loaded.
+- `CLAUDE.md` "How Claude writes code": before the first line of code, one line per principle says how it applies to this plan.
+
 ## 0.4.1 (2026-11-12)
 
 No rule said twice. Each rule has one home; the other places point to it.
