@@ -2,7 +2,11 @@
 
 No fix and no design here. The output is an understanding I approve.
 
-**Questions first** (Change, Small feature, Big feature): ask before you write any story, rule or example, and write them only from my answers. Rounds of 3 questions or fewer, each with 2-3 options and your pick (`CLAUDE.md`, "How Claude asks"). Example: "1. Order 501 is cancelled: is its child item 503 cancelled too? a) yes b) no, it stays active. My pick: a." Bug: ask only when the report doesn't say the expected result ("order 501 shows €0" needs no question). Trivial and Question: none.
+**Questions first** (Change, Small feature, Big feature): ask before you write any story, rule or example, and write them only from my answers. Rounds of 3 questions or fewer, each with 2-3 options and your pick (`CLAUDE.md`, "How Claude asks"). Example: "1. Order 501 is cancelled: is its child item 503 cancelled too? a) yes b) no, it stays active. My pick: a." **Business solution, then client validation** (Change, Small feature, Big feature), after the requirements and before any design or code:
+1. **Business solution:** 2-3 options in plain business words: what the user sees and does, no code words (no table, endpoint, function). One example each, today → after. Your pick with a one-line why. Example: "a) Shop staff pick who gets the order emails on the settings screen. b) Shops send us the lists and we set them. My pick: a (no wait for us)." **STOP** until I choose. Record the options and my choice in the item doc.
+2. **Client validation:** required for both features, and for a change the client will notice. `/email-client` drafts one email with the requirements and the chosen business solution. Status "Validation". **No design and no code until the client's answer is recorded.** Only I can skip it; the doc then says "No client validation: <my reason>, <date>".
+
+Bug: ask only when the report doesn't say the expected result ("order 501 shows €0" needs no question). Trivial and Question: none.
 
 | Track | How | Writes | Gate |
 |---|---|---|---|
@@ -22,12 +26,13 @@ No fix and no design here. The output is an understanding I approve.
 3. **Check `docs/decisions/`** and the project's module docs: is today's behavior a recorded decision? Say so; changing it may need an ADR update.
 4. **Right track?** Today's behavior is not what was designed or documented → bug. It needs something new from Project rules: Words for size, or a screen → feature. Then `~/.claude/workflow/steps/intake.md`, "Moving an item".
 5. Run `~/.claude/workflow/steps/impact.md` (change depth) into §2.
+5b. **Business solution, then client validation** (above), after my OK on the scope, if the client will notice the change.
 6. Status "Scope". **STOP**: in chat, the TO ASK questions and one line asking me to confirm the examples. Wait for my answers. After my OK: status "Scoped", `Next:` decide.
    **Docs-only change** (no code, no database change, no contract change): write §3 (options, recommendation, decisions) in the same pass and stop **once** for scope and solution together. Its plan (§4) holds new docs in full in the item's `draft/` folder and edits as current → new; apply copies them and deletes `draft/`.
 
 ## Small feature: light requirements
 First the questions ("Questions first" above), until I have answered every point the request leaves open. Then in `feature.md` §2, with the steps of `~/.claude/skills/write-requirements/SKILL.md`, shorter: no priorities, one or two acceptance criteria per story, non-functional needs only if relevant. The examples become the tests: run each rule on every sample of real data you have before you propose it (a fallback that looks safe on order 501 can be wrong on order 502). Every rule, story or out-of-scope line the request doesn't state is a numbered question with your answer; an optional rule (a standard's "should") also offers "none", with its cost.
-1. **Client validation:** if the client must confirm a rule or an ambiguity, say so; `/email-client` drafts the email into §2 "Client validation" and status becomes "Validation" until the answer is recorded. Otherwise write "No client validation: <why>".
+1. **Business solution, then client validation** (above): both required, recorded in §2.
 2. **Right track?** More than one slice of work (several stories, ~10+ files) → big feature (`~/.claude/workflow/steps/intake.md`, "Moving an item").
 3. Status "Requirements". **STOP**: in chat, the questions and one line asking me to approve. Wait for my answers. After my approval (and the client's, if needed): status "Scoped", `Next:` impact + decide.
 

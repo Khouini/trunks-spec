@@ -32,6 +32,7 @@ Five principles. Their checks, traps and conflicts, and how to refactor: `~/.cla
 - **Before the first line of code, say how each principle applies.** Strict: every track, also Trivial. In chat: `[trunks-spec] Coding principles:`, then one line per principle for this plan. Example: "YAGNI: no new option. / KISS: one `if order.closed`. / DRY: the check goes in `saveOrder`, which 5 paths call. / SRP: `checkCutoff` only checks. / SoC: the rule lives in the orders module." A principle that doesn't apply says why in 5 words or fewer.
 
 ## Rules (every track)
+- **No design or code before the client confirms** (both features, and a change the client will notice): requirements → business solution in plain words, chosen by me → client validation email → the client's answer recorded. Only I can skip it, in writing (`steps/understand.md`).
 - **No code before the plan is approved**, and no silent deviation from it: a difference stops for approval and is recorded in the plan. A mechanical change with nothing to decide has one stop, at the diff (`steps/plan.md`).
 - **One slice at a time.** Every session on an item starts by reading its doc (big feature: `progress.md` and the current slice plan).
 - **Follow existing patterns.** Name the reference. Ask before a new library, pattern or architecture. Check `docs/decisions/` first.

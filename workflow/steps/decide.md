@@ -2,6 +2,8 @@
 
 **Nothing is written in the code or the database files here.** The output is a set of decisions I made.
 
+**Starts only after** the business solution is chosen and the client validation is recorded (`~/.claude/workflow/steps/understand.md`), or I skipped it in writing. This step decides how it is built (architecture, code), never the business solution again.
+
 | Track | Writes decisions in | Questions |
 |---|---|---|
 | Bug | `bug.md` §5 (`/plan-fix`) | Bug |

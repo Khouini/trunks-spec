@@ -35,6 +35,8 @@ Every track is a recipe over the same eight steps (`~/.claude/workflow/steps/`),
 
 ✓ = run by `/next`. You never need the command names: `/next` reads the item's `Next:` line and runs the right step or skill. A Question gets an answer, nothing else.
 
+**Business solution, then client validation, before building.** In both features, and in a change the client will notice: after the requirements, Claude offers 2-3 business options in plain words (no code), you choose, and the client confirms the requirements and the choice by email. No design or code before the client's answer, unless you skip it in writing.
+
 **Questions before requirements.** In a change and in both features, Claude asks you its questions first and writes the requirements only from your answers. A bug asks only when the expected result is unclear (`~/.claude/workflow/steps/understand.md`).
 
 ### The same four approvals everywhere
@@ -95,7 +97,7 @@ Something new that fits one slice. Everything in **one file**: `docs/features/YY
 
 | # | You type | Claude writes | Your job | Gate |
 |---|---|---|---|---|
-| 1 | `/work <the new need>` | §1 request · §2 stories, rules, examples (normal, edge, failure), out of scope | Review the examples: they become the tests. Client must confirm? `/email-client` drafts the email | ⛔ requirements |
+| 1 | `/work <the new need>` | §1 request · §2 stories, rules, examples (normal, edge, failure), out of scope | Review the examples: they become the tests. Then 2-3 business options: you choose. `/email-client` drafts the validation email | ⛔ requirements, ⛔ business solution, ⛔ client confirms |
 | 2 | `/next` | §3 impact · §4 options for architecture and code, decisions | Decide | ⛔ if there is something to decide |
 | 3 | `/next` | §5 short plan: size line, the database change, types, signatures, entry point, public contract, files, tests | Review the plan | ⛔ |
 | 4 | `/next` | tests → database change → code as §5 → verify → docs, runnable requests → §7 plan vs done | 👤 Apply the database change on dev, review the diff | ⛔ diff |
