@@ -21,8 +21,8 @@ Risky code is where a small slip does real harm: **database changes, permission 
 
 ## Form B: short plan (all other code)
 No function bodies. Example: "`checkCutoff(order, shop) error`, new, in `orders/rules`: refuses an order under 4h before closing. Called from `createOrder`. Reuses `shop.ClosingTime` (`shop.go:40`)."
-- **Code:** for each function, new or edited: file, signature (current → new), what changes in one line, code reused (`file:line`), side effects. Types with their tags, validation rules and the entry point when new. Add what Project rules: Plan details lists.
-- **Database:** the exact change (schema, stored logic, data), as form A. For new logic in the database: inputs, outputs, errors and steps. Add what the project's pack asks, if it uses one.
+- **Code:** for each function, new or edited: file, signature (current → new), its callers, what changes in one line, code reused (`file:line`), side effects. Types with their tags, validation rules and the entry point when new. Add what Project rules: Plan details lists.
+- **Database:** the exact change (schema, stored logic, data; for a key store: keys, fields and size), as form A. For new logic in the database: inputs, outputs, errors and steps. Add what the project's pack asks, if it uses one.
 - **Public contract:** the exact input and output (for an API, request and response JSON), error table (status, code or message, when).
 
 ## Both forms
@@ -30,7 +30,7 @@ No function bodies. Example: "`checkCutoff(order, shop) error`, new, in `orders/
 - **Consumers checked** when a query, schema or contract changes: Project rules: Consumers to check.
 - **Schema:** the exact change, following `~/.claude/workflow/database.md`.
 - **Data change** (if decided): the full script, the row condition and the preview count (diagnostics Qn → N rows), as `~/.claude/workflow/database.md` "Fixing data" says.
-- **Tests:** for each: name, input, expected, why it fails before the code.
+- **Tests:** for each: name, input, expected, why it fails before the code. Every existing test the change breaks: its name and why (changing it needs my yes).
   - Logic the suite can reach: following a similar existing test and Project rules: Test rules. Case names start with the ID they protect: `"BUG: …"`, `"CHANGE: …"`, `"BR-03: …"`. No test code in the plan.
   - Logic the suite can't reach (logic in the database, a live external system): a `test-guide.md` scenario (request, preconditions, expected) and the runnable request. A diagnostics query (bad rows before, none after) only if stored data is wrong. **Never a test that fakes that logic from guesses.**
 - **Files** table (file, create/change, its one job), laid out as the project's conventions say, **Not changed (on purpose)**, the `docs/system/` files to update, and the **deploy order** (can the database change go ahead of the code deploy, or must they go together?).

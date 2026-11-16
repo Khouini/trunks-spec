@@ -2,6 +2,23 @@
 
 What changed, newest first. Versions: a new step, track or rule that changes how you work adds to the middle number; a small fix adds to the last.
 
+## 0.6.0 (2026-11-16)
+
+### Added
+- `steps/decide.md`: a "Money" question (safest for the client, both layers, an alert for every state we cannot follow); an outside status maps to the state reached; a mapping of errors reads every place that makes one.
+- `steps/apply.md`: read the diff of each scripted edit; a new program starts once with its real start checks; user-facing texts match the plan's contract.
+
+### Changed
+- `steps/plan.md`: each function names its callers; tests list every existing test the change breaks; a key store change shows keys, fields and size.
+- `steps/understand.md`: TO ASK covers who gets a new email or alert; an optional rule offers "none".
+- `CLAUDE.md` "Plain words": a status by its name, not its number.
+
+## 0.5.1 (2026-11-16)
+
+### Changed
+- `steps/intake.md` "Folder name": the item lives in the repo that holds the code it changes.
+- `steps/understand.md` "Small feature": each rule is run on every sample of real data before it is proposed.
+
 ## 0.5.0 (2026-11-13)
 
 ### Added

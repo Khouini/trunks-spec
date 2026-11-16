@@ -26,18 +26,19 @@
 - **STOP:** give me the files to apply on dev, in order, once, then the runnable request (or the plan's diagnostics query, if any) with its expected result. A data repair runs on dev only if the bad data exists there; otherwise I review it by reading. Wait for my confirmation.
 
 ## 3. Code: as the plan says
-- Write the planned code, nothing more, following "How Claude writes code" (`CLAUDE.md`). Exact code (form A) is written as approved. Function bodies of a short plan (form B) are yours to write. Allowed without asking: the formatter and import ordering. A generated-code step in Project rules: Plan details runs with the change.
+- Write the planned code, nothing more, following "How Claude writes code" (`CLAUDE.md`). Exact code (form A) is written as approved. Function bodies of a short plan (form B) are yours to write. Allowed without asking: the formatter and import ordering. After a scripted edit, read its diff before the next: a replace can hit the wrong one of two identical blocks. A generated-code step in Project rules: Plan details runs with the change.
 - **Deviation rule:** anything else (another file, a different signature, an extra helper, a different approach, a line of exact code, well over the Size line) → STOP, explain what and why, ask. Once I approve, record it in the Deviations section, then continue. Never deviate silently.
 - Stay in scope. Something else needs changing or looks wrong? List it (open questions, or the Backlog of `docs/bugs/README.md`); don't do it.
 
 ## 4. Verify
 - The new tests pass.
+- A new program (a job, a service) starts once with its real start checks, not only in test mode.
 - Project rules: Stack and commands: the full suite (known failures allowed, report anything else), format and vet on touched code, the build.
 - The docs check, if the project has one, passes. A problem in a doc this item touched, or one its code change broke (a renamed file, a changed constant), is fixed in this item.
 - **Clean-up, once tests pass:** simplify only the code this item touched, without changing what it does. Example: two repeated blocks in the function you just changed become one. Exact code stays as approved. Run the tests again.
 
 ## 5. Self-review
-- The diff against the plan: everything planned is done, exact code matches line by line, nothing done that isn't planned or recorded as a deviation. Real size against the Size line.
+- The diff against the plan: everything planned is done, exact code matches line by line, nothing done that isn't planned or recorded as a deviation. Real size against the Size line. Every text the user sees matches the plan's contract: never an internal error or the team's reason.
 - Could it be simpler? Any line that doesn't trace to the request goes.
 - Edge cases, errors, nulls, permissions, concurrency, transactions, and Project rules: Review points. Security: no query built as a string from input, authorization, no sensitive data in logs. Cross-repo: no consumer broken (Project rules: Consumers to check).
 - Bug: the root cause is fixed, not only the symptom; every affected row of §4 is handled or listed as a follow-up.

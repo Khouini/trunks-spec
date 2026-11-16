@@ -15,7 +15,7 @@ No fix and no design here. The output is an understanding I approve.
    - **Current behavior**: what the system does today, in plain words, with `file:line` and one concrete example.
    - **Wanted behavior**: the request in testable terms.
    - **Before / after examples**: normal, edge, failure. Input → today → after the change. Realistic fake data (Project rules: Example data). These become the tests. One table, no extra "in detail" text.
-   - **TO ASK**: every point of the wanted behavior the request doesn't say (who it applies to, edge cases, what stays the same, what the user sees). Not written as a fact: a numbered question with your answer (`CLAUDE.md`, "How Claude asks").
+   - **TO ASK**: every point of the wanted behavior the request doesn't say (who it applies to, who gets a new email or alert, edge cases, what stays the same, what the user sees). Not written as a fact: a numbered question with your answer (`CLAUDE.md`, "How Claude asks").
 3. **Check `docs/decisions/`** and the project's module docs: is today's behavior a recorded decision? Say so; changing it may need an ADR update.
 4. **Right track?** Today's behavior is not what was designed or documented → bug. It needs something new from Project rules: Words for size, or a screen → feature. Then `~/.claude/workflow/steps/intake.md`, "Moving an item".
 5. Run `~/.claude/workflow/steps/impact.md` (change depth) into §2.
@@ -23,7 +23,7 @@ No fix and no design here. The output is an understanding I approve.
    **Docs-only change** (no code, no database change, no contract change): write §3 (options, recommendation, decisions) in the same pass and stop **once** for scope and solution together. Its plan (§4) holds new docs in full in the item's `draft/` folder and edits as current → new; apply copies them and deletes `draft/`.
 
 ## Small feature: light requirements
-In `feature.md` §2, with the steps of `~/.claude/skills/write-requirements/SKILL.md`, shorter: no priorities, one or two acceptance criteria per story, non-functional needs only if relevant. The examples become the tests. Every rule, story or out-of-scope line the request doesn't state is a numbered question with your answer.
+In `feature.md` §2, with the steps of `~/.claude/skills/write-requirements/SKILL.md`, shorter: no priorities, one or two acceptance criteria per story, non-functional needs only if relevant. The examples become the tests: run each rule on every sample of real data you have before you propose it (a fallback that looks safe on order 501 can be wrong on order 502). Every rule, story or out-of-scope line the request doesn't state is a numbered question with your answer; an optional rule (a standard's "should") also offers "none", with its cost.
 1. **Client validation:** if the client must confirm a rule or an ambiguity, say so; `/email-client` drafts the email into §2 "Client validation" and status becomes "Validation" until the answer is recorded. Otherwise write "No client validation: <why>".
 2. **Right track?** More than one slice of work (several stories, ~10+ files) → big feature (`~/.claude/workflow/steps/intake.md`, "Moving an item").
 3. Status "Requirements". **STOP**: in chat, the questions and one line asking me to approve. Wait for my answers. After my approval (and the client's, if needed): status "Scoped", `Next:` impact + decide.
