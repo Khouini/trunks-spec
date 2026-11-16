@@ -2,6 +2,11 @@
 
 What changed, newest first. Versions: a new step, track or rule that changes how you work adds to the middle number; a small fix adds to the last.
 
+## 0.6.1 (2026-11-16)
+
+### Changed
+- `steps/intake.md`: copy the whole template, also the sections filled later (a missing section made later edits fail silently).
+
 ## 0.6.0 (2026-11-16)
 
 ### Added

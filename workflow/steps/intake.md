@@ -13,7 +13,7 @@ Nothing is fixed or designed here. This step records what was asked and creates 
 ## Steps
 1. **Already open?** Check the three indexes for an open item on the same thing. If there is one, propose continuing it (`/next <item>`) instead.
 2. **Folder name** as in the table: the date the request arrived, a short kebab name, the ticket ID if given (`2026-10-INV-142-invoice-export`), in the repo that holds the code it changes (the `orders` code lives in another repo → the item lives there too). The item's database files reuse it.
-3. **Copy the template**, add what Project rules: Extra rules says about templates, and fill the header (title, requested/reported by **role** and date, client, environment, ticket) and the request section:
+3. **Copy the whole template** (every section, also the ones filled later), add what Project rules: Extra rules says about templates, and fill the header (title, requested/reported by **role** and date, client, environment, ticket) and the request section:
    - a short quote of what was asked; business IDs are fine;
    - **no personal data**: never customer names, people's names, emails or phone numbers. Roles and IDs only;
    - **TO ASK**: what the code can't answer and the request doesn't say, each with your proposed answer (`1. Only the order cancel, not the invoice cancel? (the report names only orders)`). A question for the requester is a short draft, never sent.
