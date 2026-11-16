@@ -2,6 +2,8 @@
 
 No fix and no design here. The output is an understanding I approve.
 
+**Questions first** (Change, Small feature, Big feature): ask before you write any story, rule or example, and write them only from my answers. Rounds of 3 questions or fewer, each with 2-3 options and your pick (`CLAUDE.md`, "How Claude asks"). Example: "1. Order 501 is cancelled: is its child item 503 cancelled too? a) yes b) no, it stays active. My pick: a." Bug: ask only when the report doesn't say the expected result ("order 501 shows €0" needs no question). Trivial and Question: none.
+
 | Track | How | Writes | Gate |
 |---|---|---|---|
 | Bug | `/investigate-bug` (call path, hypotheses, evidence, root cause) | `bug.md` §2-§3 | I confirm the cause |
@@ -10,6 +12,7 @@ No fix and no design here. The output is an understanding I approve.
 | Big feature | `/read-client-emails`, `/email-client` (optional questions), `/write-requirements`, `/email-client` (validation) | `01`, `01b`, `02`, `03` | I approve, the client answers and confirms |
 
 ## Change: current vs wanted
+0. **Questions first** (above): one round on the wanted behavior.
 1. **Trace today's behavior** from the entry point to the data, with `file:line` (Project rules: Trace path). For logic in the database, read its **latest version** (Project rules: Database).
 2. **Write §1:**
    - **Current behavior**: what the system does today, in plain words, with `file:line` and one concrete example.
@@ -23,7 +26,7 @@ No fix and no design here. The output is an understanding I approve.
    **Docs-only change** (no code, no database change, no contract change): write §3 (options, recommendation, decisions) in the same pass and stop **once** for scope and solution together. Its plan (§4) holds new docs in full in the item's `draft/` folder and edits as current → new; apply copies them and deletes `draft/`.
 
 ## Small feature: light requirements
-In `feature.md` §2, with the steps of `~/.claude/skills/write-requirements/SKILL.md`, shorter: no priorities, one or two acceptance criteria per story, non-functional needs only if relevant. The examples become the tests: run each rule on every sample of real data you have before you propose it (a fallback that looks safe on order 501 can be wrong on order 502). Every rule, story or out-of-scope line the request doesn't state is a numbered question with your answer; an optional rule (a standard's "should") also offers "none", with its cost.
+First the questions ("Questions first" above), until I have answered every point the request leaves open. Then in `feature.md` §2, with the steps of `~/.claude/skills/write-requirements/SKILL.md`, shorter: no priorities, one or two acceptance criteria per story, non-functional needs only if relevant. The examples become the tests: run each rule on every sample of real data you have before you propose it (a fallback that looks safe on order 501 can be wrong on order 502). Every rule, story or out-of-scope line the request doesn't state is a numbered question with your answer; an optional rule (a standard's "should") also offers "none", with its cost.
 1. **Client validation:** if the client must confirm a rule or an ambiguity, say so; `/email-client` drafts the email into §2 "Client validation" and status becomes "Validation" until the answer is recorded. Otherwise write "No client validation: <why>".
 2. **Right track?** More than one slice of work (several stories, ~10+ files) → big feature (`~/.claude/workflow/steps/intake.md`, "Moving an item").
 3. Status "Requirements". **STOP**: in chat, the questions and one line asking me to approve. Wait for my answers. After my approval (and the client's, if needed): status "Scoped", `Next:` impact + decide.

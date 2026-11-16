@@ -13,6 +13,7 @@ description: Turn the email analysis into business requirements with user storie
 - How the system works today: the sources listed in `docs/system/README.md`, the code, and for logic in the database its **latest** version (Project rules: Database).
 
 ## Steps
+0. **Questions first**: before writing anything, ask me what the inputs leave open, in rounds of 3 or fewer, each with options and your pick (`~/.claude/workflow/steps/understand.md`, "Questions first"). Write the steps below only from my answers.
 1. **User stories**: "As a <role>, I want <action> so that <benefit>". Number them US-01, US-02... Roles: Project rules: Example data.
 2. **Business rules**: numbered BR-01, BR-02..., each linked to its user stories.
 3. **Scope**: in scope / out of scope (be explicit about what we are NOT doing). Name the surfaces (Project rules: Example data).

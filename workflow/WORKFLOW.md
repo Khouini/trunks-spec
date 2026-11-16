@@ -35,6 +35,8 @@ Every track is a recipe over the same eight steps (`~/.claude/workflow/steps/`),
 
 ✓ = run by `/next`. You never need the command names: `/next` reads the item's `Next:` line and runs the right step or skill. A Question gets an answer, nothing else.
 
+**Questions before requirements.** In a change and in both features, Claude asks you its questions first and writes the requirements only from your answers. A bug asks only when the expected result is unclear (`~/.claude/workflow/steps/understand.md`).
+
 ### The same four approvals everywhere
 1. ⛔ **Understand**: the root cause (bug), the scope (change), the requirements (feature).
 2. ⛔ **Decide**: how it's done. Claude shows its recommendation and at most 2 alternatives (your way included, if you gave one). You pick, or say "ok". Your decision stands.
