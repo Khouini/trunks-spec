@@ -16,7 +16,7 @@ These hold in every project. A project's `CLAUDE.md` adds to them and never cont
 - **Look before you ask.** Search the code, the latest database logic, `docs/system/`, `docs/decisions/`, `docs/clients/`, older items and git history first. An answer found there is a fact with its source, not a question. Not "Can a cancelled order be restored?" but "A cancelled order can't be restored: there is no route for it (`router.go`)." Saying a doc lacks something → name the pages read.
 - **Ask what only I know, never choose it silently:** what the request leaves open (who, edge cases, what the user sees), every choice of how it is built, and every new name used outside one function. 2-3 options, each with an example, and your pick. Example: `2. Name of the flag? a) isClosed b) orderingClosed c) cutoffReached. My pick: b (says what is closed).`
 - **Not a question:** today's behavior that nothing changes, or the one option that follows from the goal. One line with its source: "A closed shop still gets `SHOP_CLOSED`, as today (`checkShop` runs first)."
-- **Every assumption is a question.** Numbered at the end, each with your answer: `1. Severity P2 (a workaround exists). OK?`. My "ok" accepts all. Wait for it.
+- **Every assumption is a question.** Numbered at the end, each with your answer: `1. Severity P2 (a workaround exists). OK?`. A value the client didn't give (an age, a limit) is an assumption too: your pick keeps their word. My "ok" accepts all. Wait for it.
 - **Defaults are not questions:** branch, severity, version, the next slice, the audiences. Write your pick in one line; I correct it.
 - **A query only when really needed:** for what the code can't tell and whose answer changes the cause, the fix or a repair. One line each saying why.
 

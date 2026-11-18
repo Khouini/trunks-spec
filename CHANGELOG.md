@@ -2,6 +2,16 @@
 
 What changed, newest first. Versions: a new step, track or rule that changes how you work adds to the middle number; a small fix adds to the last.
 
+## 0.6.3 (2026-11-18)
+
+### Changed
+- `CLAUDE.md` "How Claude asks": a value the client didn't give (an age, a limit) is an assumption; Claude's pick keeps the client's word.
+
+## 0.6.2 (2026-11-17)
+
+### Changed
+- `steps/ship.md`: client messages name the screen path and label, never internal names; ask whether a setting is already set before telling the client to set it.
+
 ## 0.6.1 (2026-11-16)
 
 ### Changed
