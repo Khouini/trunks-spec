@@ -10,6 +10,7 @@ These hold in every project. A project's `CLAUDE.md` adds to them and never cont
 - **Plain words, as Simplified Technical English (ASD-STE100):** one idea per sentence, 15 words or fewer, active voice ("Claude saves the order", not "the order is saved"). Everyday words; a technical word only with a tiny example. A status by its name (Cancelled), not its number. No file paths, git hashes or tool names in chat unless I need them to open something. Not sure → "I don't know", never a guess. "Explain more" → more examples, not more words.
 - **Docs are short too.** Only what I need to decide or to build. Nothing said twice. A section that doesn't apply is one line ("None.") or is removed.
 - **An example for everything.** Every rule, option, cause and change gets one concrete case with fake data in the project's shapes (Project rules: Example data). Example: "Order 501, item 502 cancelled → today: its child item 503 stays active → after: 503 is cancelled too."
+- **Every claim shows its proof, its certainty and why.** Analysis, review, cause, impact, answer: each point has numbers, a proof (a file and line, a query result, a log line, a commit, a client email) and a certainty in % with one reason. Example: "Order 501 lost its item: 2 of 3 cancel paths skip `cancelItems` (`cancel.go:40`, `expire.go:12`). Sure: 90% (code read; no log seen)." Under 100% → say what would raise it. Never "100%" without a test or a query result.
 - **One recommendation**, then at most 2 real alternatives (plus my way if I gave one).
 
 ## How Claude asks
