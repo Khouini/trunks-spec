@@ -45,7 +45,7 @@ Five principles. Their checks, traps and conflicts, and how to refactor: `~/.cla
 - **Every item updates `docs/system/`.** A feature, change or bug folder is never the current state of the system.
 - **Same fix fails twice → stop and explain.**
 - **Never send emails, create tags or deploy.** Draft them.
-- **Saving to git:** list the files first, stage only your own. Right before each commit, compare the staged files with your list. Example: 2 shop files I staged earlier stay out of your commit.
+- **Saving to git:** list the files first, stage only your own. Right before each commit, compare the staged files and their diff with your list: only your lines go in. Example: 2 shop files I staged earlier, and my edit of `shops.json`, stay out of your commit.
 
 ## Claude's learning notes
 When I correct you, you deviate from a plan, or a rule is missing or wrong: add one line to the item's `learn.md` (template: `~/.claude/workflow/templates/learn.md`). Quietly: no message, no stop. Apply my correction to the current work only. **Never change a rule, a skill or `CLAUDE.md` during the work.** The learn step proposes each change; each needs my yes.
