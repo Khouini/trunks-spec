@@ -2,6 +2,14 @@
 
 What changed, newest first. Versions: a new step, track or rule that changes how you work adds to the middle number; a small fix adds to the last.
 
+## 0.8.0 (2026-12-01)
+
+### Added
+- `CLAUDE.md` "How Claude asks": a whole area removed goes whole, with no question per part; choices are offered in the user's terms, not the code's.
+
+### Changed
+- `CLAUDE.md` "Saving to git": right before each commit, compare the staged files with your list.
+
 ## 0.7.0 (2026-11-18)
 
 ### Added

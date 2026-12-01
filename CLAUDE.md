@@ -17,6 +17,8 @@ These hold in every project. A project's `CLAUDE.md` adds to them and never cont
 - **Look before you ask.** Search the code, the latest database logic, `docs/system/`, `docs/decisions/`, `docs/clients/`, older items and git history first. An answer found there is a fact with its source, not a question. Not "Can a cancelled order be restored?" but "A cancelled order can't be restored: there is no route for it (`router.go`)." Saying a doc lacks something → name the pages read.
 - **Ask what only I know, never choose it silently:** what the request leaves open (who, edge cases, what the user sees), every choice of how it is built, and every new name used outside one function. 2-3 options, each with an example, and your pick. Example: `2. Name of the flag? a) isClosed b) orderingClosed c) cutoffReached. My pick: b (says what is closed).`
 - **Not a question:** today's behavior that nothing changes, or the one option that follows from the goal. One line with its source: "A closed shop still gets `SHOP_CLOSED`, as today (`checkShop` runs first)."
+- **A whole area removed goes whole:** every part of it goes, with no question per part. Example: "remove order discounts" → the discount codes, totals and report lines all go.
+- **Offer choices in my words:** a config or behavior is offered in the terms I use (steps, clients, shops), not the code's. Example: not "a list per level (medium, high)" but "a list per step (pay, cancel)".
 - **Every assumption is a question.** Numbered at the end, each with your answer: `1. Severity P2 (a workaround exists). OK?`. A value the client didn't give (an age, a limit) is an assumption too: your pick keeps their word. My "ok" accepts all. Wait for it.
 - **Defaults are not questions:** branch, severity, version, the next slice, the audiences. Write your pick in one line; I correct it.
 - **A query only when really needed:** for what the code can't tell and whose answer changes the cause, the fix or a repair. One line each saying why.
@@ -43,7 +45,7 @@ Five principles. Their checks, traps and conflicts, and how to refactor: `~/.cla
 - **Every item updates `docs/system/`.** A feature, change or bug folder is never the current state of the system.
 - **Same fix fails twice → stop and explain.**
 - **Never send emails, create tags or deploy.** Draft them.
-- **Saving to git:** list the files first, stage only your own.
+- **Saving to git:** list the files first, stage only your own. Right before each commit, compare the staged files with your list. Example: 2 shop files I staged earlier stay out of your commit.
 
 ## Claude's learning notes
 When I correct you, you deviate from a plan, or a rule is missing or wrong: add one line to the item's `learn.md` (template: `~/.claude/workflow/templates/learn.md`). Quietly: no message, no stop. Apply my correction to the current work only. **Never change a rule, a skill or `CLAUDE.md` during the work.** The learn step proposes each change; each needs my yes.
