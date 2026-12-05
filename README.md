@@ -76,7 +76,13 @@ git clone https://github.com/Khouini/trunks-spec.git ~/dev/trunks-spec
 ~/dev/trunks-spec/install.sh
 ```
 
-Start a new Claude Code session. `install.sh` adds one line to `~/.claude/CLAUDE.md`, links the commands and templates, and lets Claude read the kit (it backs up `settings.json` first). Anything in the way → it stops and changes nothing. `install.sh --uninstall` removes only what it added.
+**Windows:** you need Claude Code and git. In PowerShell, run `install.ps1` instead. It needs no admin rights and no Python. `-ExecutionPolicy Bypass` applies to this one run only.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File ~/dev/trunks-spec/install.ps1
+```
+
+Start a new Claude Code session. `install.sh` adds one line to `~/.claude/CLAUDE.md`, links the commands and templates, and lets Claude read the kit (it backs up `settings.json` first). Anything in the way → it stops and changes nothing. `install.sh --uninstall` removes only what it added. `install.ps1` does the same with folder links, and `-Uninstall` removes them.
 
 **Add a project:** open it and type `/work <anything>`. Claude offers to fill `## Project rules` from the code. You check it.
 
@@ -105,6 +111,6 @@ Start a new Claude Code session. `install.sh` adds one line to `~/.claude/CLAUDE
 | `workflow/coding.md` | The coding guide: each principle's check and trap, refactoring |
 | `workflow/steps/`, `workflow/templates/` | How each step runs, and the document templates |
 | `workflow/packs/`, `workflow/database.md` | Rules for one technology, and for any database change |
-| `install.sh`, `check.sh`, `tests/` | Install, check, test |
+| `install.sh`, `install.ps1`, `check.sh`, `tests/` | Install (`.ps1` on Windows), check, test |
 
 Read [CONTRIBUTING](CONTRIBUTING.md), the [CHANGELOG](CHANGELOG.md) and the [ROADMAP](ROADMAP.md). MIT License. Made by Trunks.

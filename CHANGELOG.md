@@ -2,6 +2,11 @@
 
 What changed, newest first. Versions: a new step, track or rule that changes how you work adds to the middle number; a small fix adds to the last.
 
+## 0.8.2 (2026-12-05)
+
+### Added
+- `install.ps1`: installs the kit on Windows with folder links, no admin rights and no Python. `-Uninstall` removes only what it added.
+
 ## 0.8.1 (2026-12-01)
 
 ### Changed
